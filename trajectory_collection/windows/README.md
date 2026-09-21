@@ -295,6 +295,25 @@ Edits under `src/win-arena-container/client/` are bind-mounted and usually apply
         └── storage/                     # golden image + persisted disk
 ```
 
+### 2.5 Reformat to the unified OSReward schema
+
+The Windows collector writes an aggregate `collection.json`. Convert it after a
+run so the shared judge and SFT exporter can consume one JSON record per
+episode:
+
+```bash
+python3 trajectory_collection/windows/reformat.py \
+  --collection_json path/to/collection_results/collection.json \
+  --out_root path/to/collection_results/reformatted
+```
+
+`--result_dir path/to/collection_results` can be used instead of
+`--collection_json ...`. Screenshots are copied under
+`reformatted/<trace_id>/`, and the generated records contain both canonical
+`state.screenshot_path` and the flat compatibility fields. Collection runs do
+not execute a task validator, so `orm_label.score` stays `null`; annotate or
+judge the records downstream rather than inferring success from `done`.
+
 ## License
 
 Adapted from Windows Agent Arena under the original [MIT License](LICENSE).

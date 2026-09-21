@@ -218,6 +218,7 @@ def main():
             "som_origin": args.som_origin,
             "max_steps": args.max_steps,
             "questions_path": args.questions_path,
+            "screen_resolution": f"{args.screen_width}x{args.screen_height}",
         },
     )
 
